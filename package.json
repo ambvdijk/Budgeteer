@@ -12,6 +12,8 @@
     "lint:fix": "oxlint --fix --max-warnings=0 .",
     "format:styles": "prettier --write \"src/**/*.scss\"",
     "format:styles:check": "prettier --check \"src/**/*.scss\"",
+    "format:md": "prettier --write \"**/*.md\" --ignore-path .gitignore",
+    "format:md:check": "prettier --check \"**/*.md\" --ignore-path .gitignore",
     "test": "node --experimental-strip-types --test src/budget.test.ts",
     "preview": "vite preview"
   },
