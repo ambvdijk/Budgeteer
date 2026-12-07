@@ -1,0 +1,83 @@
+@use './styles/shared' as shared;
+
+.statusBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-5) 0 var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.saved {
+  overflow-wrap: anywhere;
+
+  &::before {
+    display: inline-block;
+    width: var(--space-2);
+    height: var(--space-2);
+    margin-right: var(--space-2);
+    border-radius: 50%;
+    background: var(--color-success);
+    content: '';
+  }
+}
+
+.saveError {
+  color: var(--color-error);
+  overflow-wrap: anywhere;
+}
+
+.budgetContext {
+  color: var(--color-text-muted);
+}
+
+.errorBanner {
+  @include shared.error-banner;
+
+  margin: var(--space-4) 0;
+}
+
+.notice {
+  display: block;
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-success-surface);
+  color: var(--color-summary);
+  font-size: var(--font-size-body-small);
+  overflow-wrap: anywhere;
+}
+
+.recovery {
+  @include shared.panel;
+
+  padding: var(--space-4);
+  border-color: var(--color-error-border);
+  overflow-wrap: anywhere;
+}
+
+.recoveryHeading {
+  @include shared.section-heading;
+}
+
+.recoveryMessage {
+  margin: var(--space-4) 0;
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+}
+
+.recoveryGuidance {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+@media (max-width: shared.$phone) {
+  .statusBar {
+    margin-bottom: var(--space-5);
+  }
+}

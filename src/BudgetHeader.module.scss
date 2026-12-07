@@ -1,0 +1,61 @@
+@use './styles/shared' as shared;
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.heading {
+  min-width: 0;
+}
+
+.eyebrow {
+  @include shared.eyebrow;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-title);
+  letter-spacing: -0.06em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.titleAccent {
+  color: var(--color-accent);
+}
+
+.subtitle {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--font-size-body-small);
+}
+
+.toolbarButton {
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+}
+
+.srOnly {
+  @include shared.visually-hidden;
+}
+
+@media (max-width: shared.$phone) {
+  .toolbar {
+    width: 100%;
+  }
+
+  .toolbarButton {
+    flex: 1;
+  }
+}

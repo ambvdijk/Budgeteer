@@ -1,0 +1,36 @@
+{
+  "name": "Budgeteer",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "lint": "oxlint --max-warnings=0 .",
+    "lint:fix": "oxlint --fix --max-warnings=0 .",
+    "format:styles": "prettier --write \"src/**/*.scss\"",
+    "format:styles:check": "prettier --check \"src/**/*.scss\"",
+    "test": "node --experimental-strip-types --test src/budget.test.ts",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.96.0",
+    "prettier": "^3.10.2",
+    "sass": "^1.108.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

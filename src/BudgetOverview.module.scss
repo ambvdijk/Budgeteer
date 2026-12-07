@@ -1,0 +1,205 @@
+@use './styles/shared' as shared;
+
+.budgetGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    'income conversions summary .'
+    'weekly monthly quarterly yearly';
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.income {
+  grid-area: income;
+}
+.weekly {
+  grid-area: weekly;
+}
+.monthly {
+  grid-area: monthly;
+}
+.quarterly {
+  grid-area: quarterly;
+}
+.yearly {
+  grid-area: yearly;
+}
+
+.conversions {
+  @include shared.panel;
+  grid-area: conversions;
+  padding: var(--space-4);
+  background: var(--color-surface-muted);
+  box-shadow: none;
+}
+
+.summary {
+  @include shared.panel;
+  grid-area: summary;
+  padding: var(--space-4);
+  border-color: var(--color-summary);
+  background: var(--color-summary);
+  color: var(--color-on-summary);
+}
+
+.eyebrow,
+.summaryEyebrow {
+  @include shared.eyebrow;
+}
+
+.summaryEyebrow {
+  color: var(--color-on-summary-muted);
+}
+
+.heading {
+  @include shared.section-heading;
+}
+
+.figures,
+.monthlyFigures {
+  margin: var(--space-4) 0 0;
+}
+
+.figureRow,
+.monthlyFigure {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  font-size: var(--font-size-body-small);
+}
+
+.figureLabel {
+  min-width: 0;
+}
+
+.figureAmount,
+.monthlyAmount,
+.remainderAmount {
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.formula {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.tableHint {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.remainder {
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-summary-divider);
+}
+
+.remainderLabel {
+  color: var(--color-on-summary-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.remainderAmount {
+  margin-top: var(--space-1);
+  text-align: left;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.deficit {
+  color: var(--color-on-summary-warning);
+}
+
+.summaryWarning {
+  padding: var(--space-2);
+  border: 1px solid var(--color-on-summary-warning);
+  border-radius: var(--radius-small);
+  color: var(--color-on-summary-warning);
+  font-size: var(--font-size-small);
+}
+
+.errorBanner {
+  @include shared.error-banner;
+}
+
+@media (max-width: shared.$tablet) {
+  .budgetGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'summary summary'
+      'income conversions'
+      'weekly monthly'
+      'quarterly yearly';
+  }
+
+  .monthlyFigures {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .monthlyFigure {
+    display: block;
+  }
+
+  .monthlyAmount {
+    text-align: left;
+  }
+
+  .remainder {
+    margin: 0;
+    padding: 0 0 0 var(--space-4);
+    border-top: 0;
+    border-left: 1px solid var(--color-summary-divider);
+  }
+}
+
+@media (max-width: shared.$phone) {
+  .budgetGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'summary'
+      'income'
+      'conversions'
+      'weekly'
+      'monthly'
+      'quarterly'
+      'yearly';
+    gap: var(--space-4);
+  }
+
+  .monthlyFigures {
+    display: block;
+  }
+
+  .monthlyFigure {
+    display: flex;
+  }
+
+  .monthlyAmount {
+    text-align: right;
+  }
+
+  .remainder {
+    margin-top: var(--space-2);
+    padding: var(--space-3) 0 0;
+    border-top: 1px solid var(--color-summary-divider);
+    border-left: 0;
+  }
+
+  .remainderAmount {
+    font-size: 2rem;
+  }
+}

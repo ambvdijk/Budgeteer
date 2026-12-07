@@ -1,0 +1,172 @@
+@use './styles/shared' as shared;
+
+.budgetTable {
+  @include shared.panel;
+  overflow: hidden;
+}
+
+.tableHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.eyebrow {
+  @include shared.eyebrow;
+}
+
+.heading {
+  @include shared.section-heading;
+}
+
+.periodBadge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-table-total);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+}
+
+.srOnly {
+  @include shared.visually-hidden;
+}
+
+.entryTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.amountColumn {
+  width: 44%;
+}
+
+.tableHeader {
+  padding: 0;
+  background: var(--color-table-heading);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  text-align: left;
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: var(--target-size);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+
+  &:hover {
+    background: var(--color-hover);
+    color: var(--color-focus);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+.amountSort {
+  justify-content: flex-end;
+}
+
+.entryCell {
+  padding: 0;
+  border-top: 1px solid var(--color-row-divider);
+  vertical-align: top;
+}
+
+.entryInput {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--target-size);
+  padding: var(--space-3);
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--font-size-body-small);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  &:focus {
+    border-color: var(--color-focus);
+    background: var(--color-control);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error-border);
+    background: var(--color-error-surface);
+    color: var(--color-error);
+  }
+
+  // Inset focus is not clipped by the panel and remains independent of the error border.
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+}
+
+.amountInput {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fieldError {
+  display: block;
+  padding: 0 var(--space-2) var(--space-2);
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+}
+
+.totals {
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-table-total);
+}
+
+.totalLabel,
+.totalAmount {
+  padding: var(--space-3);
+  font-size: var(--font-size-body-small);
+}
+
+.totalLabel {
+  text-align: left;
+}
+
+.totalAmount {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tableHint {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: shared.$phone) {
+  .entryInput {
+    // Avoid automatic input zoom on mobile Safari.
+    font-size: var(--font-size-body);
+  }
+}
